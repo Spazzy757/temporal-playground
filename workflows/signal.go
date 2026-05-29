@@ -8,13 +8,8 @@ import (
 
 // SignalWorkflow demonstrates signals — external events sent into a running workflow.
 //
-// This is the mechanism Airbyte uses to control ConnectionManagerWorkflow:
-// the server sends signals like "start sync", "cancel sync", "reset connection"
-// into running workflows. That's why ConnectionManagerUtils.getConnectionManagerWorkflow()
-// exists — to get a handle on a running workflow so the server can signal it.
-//
-// If the workflow is unreachable (no poller seen), signalling fails →
-// safeTerminateWorkflow fires → your job fails. That's our bug.
+// A signal lets external callers drive a workflow without polling: send "approve",
+// "cancel", or any named event and the workflow unblocks immediately.
 func SignalWorkflow(ctx workflow.Context) (string, error) {
 	logger := workflow.GetLogger(ctx)
 

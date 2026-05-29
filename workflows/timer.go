@@ -12,9 +12,6 @@ import (
 // If the worker crashes mid-sleep, Temporal replays the workflow history
 // when the worker comes back. The sleep picks up exactly where it left off —
 // no lost timers, no polling loops needed in your code.
-//
-// This is why Airbyte uses Temporal: ConnectionManagerWorkflow sleeps between
-// retries using workflow.Sleep, and Temporal persists that state across restarts.
 func TimerWorkflow(ctx workflow.Context, delaySeconds int) (string, error) {
 	logger := workflow.GetLogger(ctx)
 	logger.Info("workflow started, sleeping", "seconds", delaySeconds)

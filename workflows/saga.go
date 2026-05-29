@@ -15,9 +15,6 @@ import (
 // Problem: you have 3 steps (charge, create order, ship). If step 3 fails,
 // you need to undo steps 1 and 2. Normally this means complex rollback logic
 // scattered across services. With Temporal you define compensations inline.
-//
-// This is directly analogous to what Airbyte does: if a sync fails mid-way,
-// EnsureCleanJobStateActivity runs compensations to mark the job failed cleanly.
 func SagaWorkflow(ctx workflow.Context, orderID string) error {
 	opts := workflow.ActivityOptions{
 		StartToCloseTimeout: 30 * time.Second,

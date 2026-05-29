@@ -1,6 +1,6 @@
 # temporal-playground
 
-Local Temporal sandbox for learning the SDK concepts that power Airbyte.
+Local Temporal sandbox for learning SDK concepts hands-on.
 
 ## Start Temporal
 
@@ -51,14 +51,12 @@ go run ./starter saga order-123
 
 ## Sticky cache experiment
 
-This replicates the Airbyte production bug we debugged:
-
 1. Start a `timer 60` workflow (60-second sleep)
 2. While it's sleeping, kill the worker (`Ctrl+C`)
 3. Wait a few seconds, restart the worker (`go run ./worker`)
 4. Watch the timer complete — **Temporal replayed the workflow history and picked up the remaining sleep**
 
-That replay is what makes the sticky queue important: the workflow re-attaches to the new worker's cache. If something queries the workflow *before* re-attachment completes, you get `FAILED_PRECONDITION: no poller seen` — exactly what Airbyte's `ConnectionManagerUtils` hits.
+That replay is what makes the sticky queue important: the workflow re-attaches to the new worker's cache. If something queries the workflow *before* re-attachment completes, you get `FAILED_PRECONDITION: no poller seen`.
 
 ## Project structure
 
