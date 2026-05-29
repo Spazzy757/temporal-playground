@@ -1,0 +1,23 @@
+services:
+  temporal:
+    image: temporalio/auto-setup:1.27
+    ports:
+      - "7233:7233"   # gRPC (SDK connects here)
+      - "8233:8233"   # Web UI
+    environment:
+      - DB=sqlite
+    volumes:
+      - temporal-data:/etc/db
+
+  temporal-ui:
+    image: temporalio/ui:2.36.0
+    ports:
+      - "8080:8080"
+    environment:
+      - TEMPORAL_ADDRESS=temporal:7233
+      - TEMPORAL_CORS_ORIGINS=http://localhost:8080
+    depends_on:
+      - temporal
+
+volumes:
+  temporal-data:
